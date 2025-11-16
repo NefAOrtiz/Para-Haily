@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para ti — mi amor</title>
+  <style>
+    :root{
+      --bg:#0f1022;
+      --card:#111229;
+      --accent:#ff6b8a;
+      --accent-2:#ffd6e0;
+      --glass: rgba(255,255,255,0.06);
+      color-scheme: dark;
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#121224 60%);}
+    .stage{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+    .card{
+      width:min(900px,95vw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    header{
+      display:flex;gap:16px;align-items:center;
+    }
+    .avatar{
+      width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;font-weight:700;font-size:36px;color:white;box-shadow:0 6px 18px rgba(255,107,138,0.18);
+    }
+    h1{margin:0;font-size:28px;color:var(--accent-2);}
+    p.lead{margin:6px 0 0;color:#c8c8dd}
+
+    .main-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;margin-top:20px}
+
+    /* carta */
+    .love-letter{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.02);
+      min-height:260px;position:relative;overflow:hidden;
+    }
+    .typewriter{
+      font-size:18px;line-height:1.6;color:#f3e8f0;
+      white-space:pre-wrap;word-break:break-word;min-height:170px;
+      font-weight:500;
+    }
+    .controls{display:flex;gap:10px;margin-top:14px}
+    button.btn{
+      background:linear-gradient(90deg,var(--accent),#ff9fb2);
+      border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,107,138,0.14);
+    }
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#f0eef5}
+
+    /* right column */
+    .right{
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .stat{background:var(--glass);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .big-heart{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--accent-2)}
+
+    /* floating hearts */
+    .heart{
+      position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);pointer-events:none;opacity:0;animation:rise 6s linear forwards;
+    }
+    .heart:before,.heart:after{
+      content:'';position:absolute;width:14px;height:22px;background:var(--accent);border-radius:10px 10px 0 0;transform:rotate(-45deg);top:0;left:5px;
+    }
+    .heart:after{transform:rotate(45deg);left:auto;right:5px}
+    @keyframes rise{
+      0%{transform:translate(var(--x,0),var(--y,0)) scale(0.6);opacity:0}
+      10%{opacity:1}
+      100%{transform:translate(calc(var(--x,0) * 1px), calc(var(--y,0) * -1px)) scale(1.2);opacity:0}
+    }
+
+    /* confetti-ish */
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .confetti i{position:absolute;width:8px;height:14px;opacity:0;transform-origin:center;animation:conf 3s linear forwards}
+    @keyframes conf{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(400px) rotate(720deg)}}
+
+    /* footer */
+    footer{margin-top:18px;color:#c9c9da;font-size:13px}
+
+    /* responsive */
+    @media (max-width:800px){.main-grid{grid-template-columns:1fr;}.avatar{width:64px;height:64px;font-size:28px}}
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="card">
+      <header>
+        <div class="avatar" id="avatar">T</div>
+        <div>
+          <h1 id="title">Para ti, Haily</h1>
+          <p class="lead" id="subtitle">Con mucho cariño.</p>
+        </div>
+      </header>
+
+      <div class="main-grid">
+        <div>
+          <section class="love-letter">
+            <div class="typewriter" id="typewriter">Pulsa "Revelar" para leer mi mensaje...</div>
+
+            <div class="controls">
+              <button class="btn" id="reveal">Revelar</button>
+              <button class="ghost" id="reset">Reiniciar</button>
+              <button class="ghost" id="personalizar">Personalizar</button>
+            </div>
+          </section>
+
+          <footer>
+            <small>Consejo: haz clic en el corazón para enviar un beso, o pulsa espacio para ver corazones volando ✨</small>
+          </footer>
+        </div>
+
+        <aside class="right">
+          <div class="stat big-heart">
+            <span style="font-size:36px;">❤️</span>
+            <div>
+              <div id="likeCount">0 besos</div>
+              <div style="font-size:12px;color:#d8d0db">Haz clic en el corazón para sumar uno</div>
+            </div>
+          </div>
+
+          <div class="stat" style="display:flex;align-items:center;justify-content:space-between">
+            <div>
+              <div style="font-weight:700">¿Cómo quieres que te llame?</div>
+              <div style="font-size:13px;color:#d6cfe0" id="nicknameDisplay">Mi cielo</div>
+            </div>
+            <button class="btn" id="kiss">💋</button>
+          </div>
+
+          <div class="stat">
+            <div style="font-weight:700">Detalles</div>
+            <div style="font-size:13px;color:#d6cfe0;margin-top:6px">Fecha: <span id="date"></span></div>
+            <div style="font-size:13px;color:#d6cfe0">Estado: <span id="mood">Enamoradísimo</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="confetti" id="confetti"></div>
+    </div>
+  </div>
+
+  <script>
+    // Mensaje cursi (puedes editar aquí)
+    const mensaje = `Mi amor hermoso,
+
+Desde que apareciste en mis días, todo tiene más color. Eres la razón de mis sonrisas tontas, de mis canciones improvisadas y de cada pensamiento feliz. Si tuviera que contar las estrellas, me perdería, pero si tuviera que contarte a ti, sabría que no hay número suficiente.
+
+Gracias por ser mi compañera, por tu risa que ilumina y por cada detalle que me regalas sin darte cuenta. Te quiero más de lo que las palabras pueden decir. Siempre tuyo.
+
+— con todo mi cariño`;
+
+    const typeEl = document.getElementById('typewriter');
+    const revealBtn = document.getElementById('reveal');
+    const resetBtn = document.getElementById('reset');
+    const personalizarBtn = document.getElementById('personalizar');
+    const likeCountEl = document.getElementById('likeCount');
+    const nicknameDisplay = document.getElementById('nicknameDisplay');
+    const avatar = document.getElementById('avatar');
+    const title = document.getElementById('title');
+    const dateEl = document.getElementById('date');
+
+    let typingTimer = null;
+    let chars = 0;
+    let likes = 0;
+
+    function typeMessage(text){
+      clearInterval(typingTimer);
+      typeEl.textContent = '';
+      chars = 0;
+      typingTimer = setInterval(()=>{
+        chars++;
+        typeEl.textContent = text.slice(0,chars);
+        if(chars>=text.length) clearInterval(typingTimer);
+      },22);
+    }
+
+    revealBtn.addEventListener('click', ()=> typeMessage(mensaje));
+    resetBtn.addEventListener('click', ()=>{
+      clearInterval(typingTimer);
+      typeEl.textContent = 'Pulsa "Revelar" para leer mi mensaje...';
+    });
+
+    personalizarBtn.addEventListener('click', ()=>{
+      const nombre = prompt('¿Cómo quieres que te llame?', nicknameDisplay.textContent) || nicknameDisplay.textContent;
+      nicknameDisplay.textContent = nombre;
+      avatar.textContent = nombre.trim().charAt(0).toUpperCase() || 'T';
+      title.textContent = `Para ti, ${nombre}`;
+    });
+
+    // Fecha
+    const hoy = new Date();
+    dateEl.textContent = hoy.toLocaleDateString();
+
+    // Corazones voladores
+    function spawnHeart(xPercent){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const x = (Math.random()*200 - 100) + (xPercent || 0);
+      const y = Math.random()*200 + 40;
+      h.style.setProperty('--x', x);
+      h.style.setProperty('--y', y);
+      h.style.left = (Math.random()*100) + '%';
+      document.querySelector('.card').appendChild(h);
+      setTimeout(()=>h.remove(),6500);
+    }
+
+    // Confetti
+    function sprinkleConfetti(){
+      const container = document.getElementById('confetti');
+      for(let i=0;i<28;i++){
+        const s = document.createElement('i');
+        s.style.left = Math.random()*100 + '%';
+        s.style.top = Math.random()*-50 + 'px';
+        s.style.background = `linear-gradient(180deg, ${['#ffb3c6','#ffd6e0','#ff8ba7','#ffc4d6'][Math.floor(Math.random()*4)]}, transparent)`;
+        s.style.transform = `rotate(${Math.random()*360}deg)`;
+        s.style.animationDelay = (Math.random()*1) + 's';
+        container.appendChild(s);
+        setTimeout(()=>s.remove(),3500);
+      }
+    }
+
+    // Like / beso
+    const kissBtn = document.getElementById('kiss');
+    kissBtn.addEventListener('click', ()=>{
+      likes++;
+      likeCountEl.textContent = likes + (likes===1? ' beso':' besos');
+      spawnHeart();
+      sprinkleConfetti();
+    });
+
+    // espacio para corazones
+    window.addEventListener('keydown', (e)=>{ if(e.code==='Space'){ e.preventDefault(); spawnHeart(); sprinkleConfetti(); } });
+
+    // click en tarjeta para enviar beso
+    document.querySelector('.card').addEventListener('click', (e)=>{
+      // evita disparar cuando se hace click en botones
+      if(e.target.tagName.toLowerCase() === 'button') return;
+      likes++;
+      likeCountEl.textContent = likes + (likes===1? ' beso':' besos');
+      spawnHeart((e.clientX - window.innerWidth/2)/3);
+    });
+
+    // auto-reveal on first load after small delay
+    setTimeout(()=>{ typeMessage('Hola, mi amor...\n\nTe preparé esto para sacarte una sonrisa. Pulsa "Revelar" ;)'); },900);
+
+    // pequeñas indicaciones para que se vea bonito en móvil
+    (function themePulse(){
+      const card = document.querySelector('.card');
+      setInterval(()=>{ card.style.transform = `translateY(${Math.sin(Date.now()/2000)*2}px)`; },1000);
+    })();
+
+  </script>
+</body>
+</html>
